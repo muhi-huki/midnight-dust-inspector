@@ -57,7 +57,17 @@ function sendJson(res: ServerResponse, status: number, body: object, headOnly = 
   res.end(headOnly ? undefined : payload);
 }
 
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function buildLandingHtml(gatewayBaseUrl: string): string {
+  const safeGatewayUrl = escapeHtml(gatewayBaseUrl);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -78,7 +88,7 @@ function buildLandingHtml(gatewayBaseUrl: string): string {
 <body>
   <span class="tag">OPEN-SOURCE REFERENCE API · POWERED BY DARIA</span>
   <h1>Midnight cNIGHT &rarr; DUST Readiness &amp; Delegation Inspector</h1>
-  <p>Public REST API converting any Cardano Shelley address (<code>addr1…</code> or <code>stake1…</code>) into its live Midnight <code>DUST</code> generation status, capacity fill %, regeneration rate, and daily transaction sponsorship capacity — powered by <a href="${gatewayBaseUrl}">${gatewayBaseUrl}</a> (<code>/api/indexer</code> &amp; <code>/api/rpc</code>).</p>
+  <p>Public REST API converting any Cardano Shelley address (<code>addr1…</code> or <code>stake1…</code>) into its live Midnight <code>DUST</code> generation status, capacity fill %, regeneration rate, and daily transaction sponsorship capacity — powered by <a href="${safeGatewayUrl}">${safeGatewayUrl}</a> (<code>/api/indexer</code> &amp; <code>/api/rpc</code>).</p>
 
   <div class="card">
     <strong>Quickstart Endpoints</strong>
@@ -90,7 +100,7 @@ curl -sS "http://localhost:8787/v1/estimate?cnight=1000"
 
 # 3. Live Midnight Mainnet Node + GraphQL v4 Indexer + DARIA Sponsor Pool health
 curl -sS http://localhost:8787/v1/network</code></pre>
-    <p>OpenAPI 3.1 specification: <a href="/openapi.json"><code>/openapi.json</code></a> · Upstream gateway &amp; Zero-DUST M2M settlement: <a href="${gatewayBaseUrl}">${gatewayBaseUrl}</a> · Public sponsor DUST pool: <code>${DARIA_PUBLIC_SPONSOR_DUST_ADDRESS}</code></p>
+    <p>OpenAPI 3.1 specification: <a href="/openapi.json"><code>/openapi.json</code></a> · Upstream gateway &amp; Zero-DUST M2M settlement: <a href="${safeGatewayUrl}">${safeGatewayUrl}</a> · Public sponsor DUST pool: <code>${DARIA_PUBLIC_SPONSOR_DUST_ADDRESS}</code></p>
   </div>
 </body>
 </html>`;
