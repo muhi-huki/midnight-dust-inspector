@@ -10,7 +10,7 @@ if (!Number.isInteger(port) || port <= 0 || port > 65535) {
 }
 
 const client = new DariaGatewayClient({
-  gatewayBaseUrl: process.env.DARIA_GATEWAY_URL || 'https://dariait.com',
+  gatewayBaseUrl: process.env.DARIA_GATEWAY_URL || 'https://night.dariait.com',
   apiToken: process.env.DARIA_API_TOKEN,
   cacheTtlMs: Number.isFinite(cacheTtlMs) && cacheTtlMs >= 0 ? cacheTtlMs : 10_000,
 });

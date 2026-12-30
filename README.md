@@ -1,9 +1,9 @@
 # Midnight `cNIGHT` → `DUST` Readiness & Delegation Inspector
 
-Open-source TypeScript REST API, library, and CLI for inspecting **Midnight Mainnet & Preview** `cNIGHT` → `DUST` fee generation, NightSync finality readiness, and live network health — powered by the **[DARIA Public Midnight Gateway](https://dariait.com)** (`/api/indexer` GraphQL v4 & `/api/rpc` Guarded JSON-RPC 2.0).
+Open-source TypeScript REST API, library, and CLI for inspecting **Midnight Mainnet & Preview** `cNIGHT` → `DUST` fee generation, NightSync finality readiness, and live network health — powered by the **[DARIA Public Midnight Gateway](https://night.dariait.com)** (`/api/indexer` GraphQL v4 & `/api/rpc` Guarded JSON-RPC 2.0).
 
-- **Live interactive UI:** [https://dariait.com/#projects](https://dariait.com/#projects)
-- **Live hosted API:** `https://dariait.com/api/projects/dust-inspector/...`
+- **Live interactive UI:** [https://night.dariait.com/#projects](https://night.dariait.com/#projects)
+- **Live hosted API:** `https://night.dariait.com/api/projects/dust-inspector/...`
 - **Source repository:** [https://github.com/muhi-huki/midnight-dust-inspector](https://github.com/muhi-huki/midnight-dust-inspector)
 
 ## Why This Exists
@@ -11,7 +11,7 @@ Open-source TypeScript REST API, library, and CLI for inspecting **Midnight Main
 Midnight `DUST` (the renewable network fee resource) is generated from `cNIGHT` held in a **Cardano Shelley wallet**, bridged via NightSync:
 
 1. **Midnight's GraphQL v4 Indexer rejects `addr1…` payment addresses** — `dustGenerationStatus` only accepts Bech32 **`stake1…` / `stake_test1…` Cardano reward addresses**, whereas wallets like Lace, Eternl, and Vespr display your 57-byte `addr1q…` Shelley base address.
-2. **Zero runtime npm dependencies** — This service decodes CIP-19 Cardano `addr1…`, `stake1…`, or 29-byte hex reward addresses natively in pure TypeScript, queries `https://dariait.com/api/indexer` and `https://dariait.com/api/rpc` with built-in TTL caching, and computes human-readable metrics:
+2. **Zero runtime npm dependencies** — This service decodes CIP-19 Cardano `addr1…`, `stake1…`, or 29-byte hex reward addresses natively in pure TypeScript, queries `https://night.dariait.com/api/indexer` and `https://night.dariait.com/api/rpc` with built-in TTL caching, and computes human-readable metrics:
    - Whether NightSync has indexed your Cardano `cNIGHT` position or whether it is still inside the **~12-hour Cardano finality window**
    - Designated `mn_dust1…` target address (including whether it delegates to the public DARIA zero-DUST sponsor pool)
    - Backing `cNIGHT` balance (`1 cNIGHT = 10^6 STAR`)
@@ -45,7 +45,7 @@ npm run cli -- network
 
 ```bash
 npm run dev
-# Listening on http://0.0.0.0:8787 (upstream: https://dariait.com)
+# Listening on http://0.0.0.0:8787 (upstream: https://night.dariait.com)
 ```
 
 | Method & Path | Description |
@@ -60,16 +60,16 @@ npm run dev
 
 ---
 
-## Upstream Midnight Gateway (`https://dariait.com`)
+## Upstream Midnight Gateway (`https://night.dariait.com`)
 
-By default, this project hooks directly onto **[https://dariait.com](https://dariait.com)** — no local 500+ GB Midnight Archive Node, Cardano follower, or Postgres Indexer required:
+By default, this project hooks directly onto **[https://night.dariait.com](https://night.dariait.com)** — no local 500+ GB Midnight Archive Node, Cardano follower, or Postgres Indexer required:
 
-- **GraphQL v4 Read-Only Indexer:** `https://dariait.com/api/indexer` (Preview: `/api/preview/indexer`)
-- **Guarded Node JSON-RPC 2.0:** `https://dariait.com/api/rpc` (Preview: `/api/preview/rpc`)
-- **Standalone DUST Fee Sponsor (`midnight-js` & `@midnightntwrk/passport`):** `https://dariait.com/api/sponsor`
-- **1-Click Zero-DUST Verifiable M2M Agreements & AI Agent Skill:** [`https://dariait.com/SKILL.md`](https://dariait.com/SKILL.md)
+- **GraphQL v4 Read-Only Indexer:** `https://night.dariait.com/api/indexer` (Preview: `/api/preview/indexer`)
+- **Guarded Node JSON-RPC 2.0:** `https://night.dariait.com/api/rpc` (Preview: `/api/preview/rpc`)
+- **Standalone DUST Fee Sponsor (`midnight-js` & `@midnightntwrk/passport`):** `https://night.dariait.com/api/sponsor`
+- **1-Click Zero-DUST Verifiable M2M Agreements & AI Agent Skill:** [`https://night.dariait.com/SKILL.md`](https://night.dariait.com/SKILL.md)
 
-Anonymous upstream rate limit is `30 req/min` (mitigated automatically by this server's `CACHE_TTL_MS=10000` cache). To unlock `120 req/min`, set `DARIA_API_TOKEN` (see [https://dariait.com/#dust-api](https://dariait.com/#dust-api)).
+Anonymous upstream rate limit is `30 req/min` (mitigated automatically by this server's `CACHE_TTL_MS=10000` cache). To unlock `120 req/min`, set `DARIA_API_TOKEN` (see [https://night.dariait.com/#dust-api](https://night.dariait.com/#dust-api)).
 
 ## License
 

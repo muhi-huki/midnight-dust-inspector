@@ -1,7 +1,7 @@
 {
   "name": "midnight-dust-inspector",
   "version": "1.0.0",
-  "description": "Public cNIGHT-to-DUST Readiness, Regeneration & Delegation Inspector API + CLI for Midnight Mainnet & Preview, powered by the DARIA public gateway (https://dariait.com).",
+  "description": "Public cNIGHT-to-DUST Readiness, Regeneration & Delegation Inspector API + CLI for Midnight Mainnet & Preview, powered by the DARIA public gateway (https://night.dariait.com).",
   "license": "MIT",
   "type": "module",
   "engines": {

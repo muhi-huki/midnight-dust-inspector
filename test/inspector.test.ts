@@ -168,7 +168,7 @@ describe('HTTP Inspector API & DariaGatewayClient', () => {
     });
 
     const client = new DariaGatewayClient({
-      gatewayBaseUrl: 'https://dariait.com',
+      gatewayBaseUrl: 'https://night.dariait.com',
       cacheTtlMs: 30_000,
       fetchImpl: fetchMock as unknown as typeof fetch,
     });
@@ -180,7 +180,7 @@ describe('HTTP Inspector API & DariaGatewayClient', () => {
     try {
       const htmlRes = await fetch(baseUrl, { headers: { Accept: 'text/html' } });
       expect(htmlRes.status).toBe(200);
-      expect(await htmlRes.text()).toContain('https://dariait.com');
+      expect(await htmlRes.text()).toContain('https://night.dariait.com');
 
       const openApiRes = await fetch(`${baseUrl}/openapi.json`);
       expect(openApiRes.status).toBe(200);

@@ -119,8 +119,8 @@ export class DariaGatewayClient {
   private readonly inFlight = new Map<string, Promise<unknown>>();
 
   constructor(options?: DariaClientOptions) {
-    const base = (options?.gatewayBaseUrl ?? 'https://dariait.com').trim().replace(/\/+$/, '');
-    this.gatewayBaseUrl = base || 'https://dariait.com';
+    const base = (options?.gatewayBaseUrl ?? 'https://night.dariait.com').trim().replace(/\/+$/, '');
+    this.gatewayBaseUrl = base || 'https://night.dariait.com';
     this.apiToken = options?.apiToken?.trim() || undefined;
     this.cacheTtlMs = options?.cacheTtlMs ?? 10_000;
     this.timeoutMs = options?.timeoutMs ?? 8_000;
@@ -133,7 +133,7 @@ export class DariaGatewayClient {
 
   private headers(extra?: Record<string, string>): Record<string, string> {
     return {
-      'User-Agent': 'midnight-dust-inspector/1.0 (+https://dariait.com)',
+      'User-Agent': 'midnight-dust-inspector/1.0 (+https://night.dariait.com)',
       Accept: 'application/json',
       ...(this.apiToken ? { Authorization: `Bearer ${this.apiToken}` } : {}),
       ...extra,

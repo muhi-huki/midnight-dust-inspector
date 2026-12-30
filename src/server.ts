@@ -52,7 +52,7 @@ function sendJson(res: ServerResponse, status: number, body: object, headOnly = 
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, HEAD, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
-    'X-Powered-By': 'DARIA Midnight Public Gateway (https://dariait.com)',
+    'X-Powered-By': 'DARIA Midnight Public Gateway (https://night.dariait.com)',
   });
   res.end(headOnly ? undefined : payload);
 }

@@ -3,7 +3,7 @@ import { DariaGatewayClient, type MidnightNetwork } from './daria-client.js';
 import { estimateDustYieldFromCnight } from './dust-math.js';
 
 function usage(): void {
-  console.log(`Midnight cNIGHT -> DUST Readiness & Delegation Inspector (powered by https://dariait.com)
+  console.log(`Midnight cNIGHT -> DUST Readiness & Delegation Inspector (powered by https://night.dariait.com)
 
 Usage:
   midnight-dust-inspector inspect <addr1...|stake1...|hex29> [--network mainnet|preview]
@@ -11,7 +11,7 @@ Usage:
   midnight-dust-inspector network [--network mainnet|preview]
 
 Environment:
-  DARIA_GATEWAY_URL   Upstream DARIA gateway (default: https://dariait.com)
+  DARIA_GATEWAY_URL   Upstream DARIA gateway (default: https://night.dariait.com)
   DARIA_API_TOKEN     Optional Bearer token (unlocks 120 req/min)`);
 }
 
@@ -30,7 +30,7 @@ async function main(): Promise<void> {
   }
 
   const client = new DariaGatewayClient({
-    gatewayBaseUrl: process.env.DARIA_GATEWAY_URL || 'https://dariait.com',
+    gatewayBaseUrl: process.env.DARIA_GATEWAY_URL || 'https://night.dariait.com',
     apiToken: process.env.DARIA_API_TOKEN,
     cacheTtlMs: 0,
   });
